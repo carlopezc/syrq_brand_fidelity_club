@@ -38,3 +38,7 @@ target/
 
 # --- Test / coverage output ---
 coverage/
+
+# --- Personal / local-only files (not part of the repository) ---
+*.local.md
+.claude/skills/*-local/
