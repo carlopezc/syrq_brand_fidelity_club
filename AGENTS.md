@@ -68,11 +68,15 @@ Record each decision with date, options considered, choice and reason.
 
 | Topic | Status | Notes |
 |---|---|---|
-| Backend language/framework | Open | Student knows a little Java/Spring Boot. Compare with Node.js and others against project needs. |
+| Backend language | Decided (2026-11-14) | Options: Java + Spring Boot, Node.js + TypeScript, backend-as-a-service. AI recommended Spring Boot (student's prior Java) but said Node/TypeScript was a close call with DynamoDB. Student chose **TypeScript on Node.js** because they want to learn it. Framework (Express, Fastify, NestJS, ...) still open. |
 | Platform (mobile app / web / both) | Open | Student wants a mobile app; investigating options that share code with a web version (e.g. PWA, React Native, Flutter). |
-| Database | Open | Must be a real persistent DB. |
-| Authentication method | Open | |
-| Loyalty rules (points per euro, expiry, tiers) | Open | |
+| Database | Decided (2026-11-14) | Options: PostgreSQL/MySQL (relational), AWS DynamoDB (NoSQL), MongoDB. AI recommended PostgreSQL (data is relational, ad-hoc admin queries, fits ER-diagram step). Student chose **AWS DynamoDB**. Consequence: schema is designed from access patterns, not from an ER diagram (see section 5, step 2). |
+| Frontend | Decided (2026-11-14) | Options: server-rendered pages vs React. Student chose **React** (TypeScript across the whole project). Tooling (Vite vs Next.js) still open. |
+| Platform (web) | Decided (2026-11-14) | Student confirmed it will be a **web app**. Mobile feel (PWA) still optional. |
+| Authentication method | Open | Memoria RF01/RNF06 say Google sign-in only (no stored passwords). The Figma draft of C1 (2026-11-27) also shows email + password. Options: Google only, email + password only, both. To decide in the authentication session. |
+| Loyalty rules (points per euro, expiry, tiers) | Decided (2026-11-22) | Options considered: points per euro (10 vs 20), expiry (none vs one year), tiers (none vs three). Student chose, consistent with `SYRQ_memoria_Carlota.pdf`: **20 points per €1**, **points expire one year after being earned**, **three tiers** (Yute on registration, Moncayo 2,000 and Asfalto 5,000 lifetime points earned). Updated 2026-11-28: spendable points expire one year after being earned, but the lifetime total earned never expires and is what decides the tier, so expired points still count towards the tier and it never goes down. Reviews (10 points) and referrals (500/250) are in the memoria but not decided for the first version. |
+| First-version rewards scope | Decided (2026-11-22) | Options: draws first or direct claim first. AI recommended direct claim (simpler) but noted the memoria makes draws high priority (RF20, RF25). Student chose **draws first**. Direct claim (limited stock) comes later. |
+| Spending points | Decided (2026-11-28) | Joining a draw and claiming a reward directly both cost points. Spending uses the earnings that expire soonest first. If a draw is deleted before a winner is picked, every participant gets their points back as a new earning that expires one year after the refund. A draw with a winner is never deleted; it stays as a past draw. Spending and refunds never change the lifetime total or the tier. |
 | Branch strategy | Decided (2026-10-24) | Options: only `main`; `main` + short-lived feature branches (GitHub Flow); Git Flow. Chose `main` + feature branches: simple for a solo project, safe to experiment, standard practice. Details in section 9. |
 | Commit message format | Decided (2026-10-24) | `[TYPE]: short description`, so history shows at a glance what kind of change each commit is. Details in section 9. |
 
