@@ -1,0 +1,15 @@
+{
+  "name": "@syrq/shared",
+  "version": "1.0.0",
+  "description": "Types shared by backend and frontend",
+  "main": "dist/customer.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "types": "dist/customer.d.ts",
+  "private": "true"
+}
