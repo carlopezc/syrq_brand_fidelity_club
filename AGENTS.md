@@ -73,6 +73,7 @@ Record each decision with date, options considered, choice and reason.
 | Database | Decided (2026-11-14) | Options: PostgreSQL/MySQL (relational), AWS DynamoDB (NoSQL), MongoDB. AI recommended PostgreSQL (data is relational, ad-hoc admin queries, fits ER-diagram step). Student chose **AWS DynamoDB**. Consequence: schema is designed from access patterns, not from an ER diagram (see section 5, step 2). |
 | Frontend | Decided (2026-11-14) | Options: server-rendered pages vs React. Student chose **React** (TypeScript across the whole project). Tooling (Vite vs Next.js) still open. |
 | Platform (web) | Decided (2026-11-14) | Student confirmed it will be a **web app**. Mobile feel (PWA) still optional. |
+| Backend framework | Decided (2026-12-07) | Options: Express, Fastify, NestJS. AI recommended **Express 5** (lowest learning curve, most examples, enough for 7 tables and about 30 operations, short deadline); Fastify was the second choice (built-in validation) and NestJS was judged too heavy. Student chose **Express**. Validation of data at the edges will use a separate library (to be chosen). Hosting is still open. |
 | Authentication method | Open | Memoria RF01/RNF06 say Google sign-in only (no stored passwords). The Figma draft of C1 (2026-11-27) also shows email + password. Options: Google only, email + password only, both. To decide in the authentication session. |
 | Loyalty rules (points per euro, expiry, tiers) | Decided (2026-11-22) | Options considered: points per euro (10 vs 20), expiry (none vs one year), tiers (none vs three). Student chose, consistent with `SYRQ_memoria_Carlota.pdf`: **20 points per €1**, **points expire one year after being earned**, **three tiers** (Yute on registration, Moncayo 2,000 and Asfalto 5,000 lifetime points earned). Updated 2026-11-28: spendable points expire one year after being earned, but the lifetime total earned never expires and is what decides the tier, so expired points still count towards the tier and it never goes down. Reviews (10 points) and referrals (500/250) are in the memoria but not decided for the first version. |
 | First-version rewards scope | Decided (2026-11-22) | Options: draws first or direct claim first. AI recommended direct claim (simpler) but noted the memoria makes draws high priority (RF20, RF25). Student chose **draws first**. Direct claim (limited stock) comes later. |
@@ -88,7 +89,15 @@ Add new ideas there; don't implement them until the student says so.
 
 ## 8. Repository structure
 
-To be defined as the project grows. Keep it simple, document it here, and update this section when it changes.
+Three independent packages, each with its own `package.json` and `tsconfig.json`. Keep it simple and update this section when it changes.
+
+| Folder | Content |
+|---|---|
+| `backend/` | Express 5 + TypeScript server. Entry point `src/index.ts`; `npm run build` compiles to `dist/`, `npm start` runs it |
+| `frontend/` | React + TypeScript app created with Vite (`react-ts` template); `npm run dev` for development |
+| `shared/` | Types used by both (`src/customer.ts`: `Customer`, `Role`, `Tier`, `tierFor`). Not wired into backend or frontend yet |
+| `docs/` | Requirements, access patterns, data model, ideas backlog |
+| `.env.example` | Names of the environment variables (no secrets); copy to `backend/.env` |
 
 ## 9. Git conventions
 
