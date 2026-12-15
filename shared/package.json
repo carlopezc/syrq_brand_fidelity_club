@@ -11,5 +11,5 @@
     "typescript": "^7.0.2"
   },
   "types": "dist/customer.d.ts",
-  "private": "true"
+  "private": true
 }
